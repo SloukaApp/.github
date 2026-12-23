@@ -24,6 +24,18 @@ Choose the native GitHub issue type by the intended outcome at any level of the 
 - Keep secrets, personal data and internal details out of public issues.
 - Use labels for additional topics.
 
+## Progress and handoffs
+
+Keep the goal, scope, acceptance criteria and accepted decisions in the issue body.
+Use comments for significant findings, blockers and handoffs. Link existing evidence
+instead of repeating a pull request or recording every action.
+
+Before pausing or transferring work, leave a short comment that someone can use
+without the original chat. State what was verified and where, link evidence the
+team can access, identify remaining uncertainty or blockers, and give the next
+concrete step. Distinguish local results from staging or production evidence.
+Share only sanitized findings in public issues.
+
 ## Create an issue with GitHub CLI
 
 Save the completed Markdown body in `issue.md`. Use `gh api` with `-f type=...`
