@@ -22,7 +22,45 @@ Choose the native GitHub issue type by the intended outcome at any level of the 
 - A feature idea in Backlog can start with just a goal. Before implementation, specify observable acceptance criteria and relevant constraints.
 - Distinguish confirmed facts from hypotheses and proposed solutions. Keep accepted decisions in the body.
 - Keep secrets, personal data and internal details out of public issues.
-- Set and verify the native issue type explicitly when using the API. Use labels for additional topics.
+- Use labels for additional topics.
+
+## Create an issue with GitHub CLI
+
+Save the completed Markdown body in `issue.md`. Use `gh api` with `-f type=...`
+to set the native type at creation. Choose `Feature`, `Bug`, `Task` or
+`Investigation` from the table above. Adapt this backend example before running it.
+Use `RedmanEXE` for Android and `MarkCesium` for backend and by default for iOS.
+Omit the `assignees[]` argument for unassigned shared ideas in `SloukaApp/.github`.
+
+```sh
+repo=SloukaApp/backend
+url=$(gh api --method POST "repos/$repo/issues" \
+  -f title='Validate dictionary imports' \
+  -F body=@issue.md \
+  -f type=Task \
+  -f 'assignees[]=MarkCesium' \
+  --jq '.html_url') && echo "$url"
+```
+
+Add the new issue to Slouka Project #1. Use Backlog unless the user specifies
+another status. If this step fails, reuse the issue URL when retrying.
+
+```sh
+item=$(gh project item-add 1 --owner SloukaApp --url "$url" --format json --jq '.id') &&
+gh project item-edit --id "$item" \
+  --project-id PVT_kwDOFJYr9c4Bw6Gh \
+  --field-id PVTSSF_lADOFJYr9c4Bw6Ghzhu0gz4 \
+  --single-select-option-id b51a6f87
+```
+
+Verify the type, assignees, relationships and project status after linking the issue.
+
+```sh
+gh api "repos/$repo/issues/${url##*/}" \
+  --jq '{type: .type.name, assignees: [.assignees[].login], parent: .parent_issue_url, children: .sub_issues_summary.total}'
+gh project item-list 1 --owner SloukaApp --limit 500 --format json \
+  --jq ".items[] | select(.id == \"$item\") | {title, status}"
+```
 
 ## Break down the work
 
